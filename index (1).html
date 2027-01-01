@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CampusAssist AI</title>
+<style>
+  :root{--ink:#16263a;--muted:#617085;--line:#e1e8ec;--bg:#f3f7f8;--card:#fff;--teal:#0f4c5c;--teal2:#14707f;--tint:#e8f2f4;
+        --green:#1b7f4b;--amber:#b56a00;--red:#b3261e;--violet:#6b3fa0;--orange:#e36414;--grey:#617085}
+  *{box-sizing:border-box}
+  body{margin:0;font:15px/1.5 "Segoe UI",system-ui,-apple-system,Roboto,sans-serif;color:var(--ink);background:var(--bg)}
+  button,select,input{font:inherit;color:inherit}
+  /* top bar */
+  .top{background:var(--teal);color:#fff;padding:0 24px;display:flex;align-items:center;gap:22px;height:64px;position:sticky;top:0;z-index:5}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;letter-spacing:.2px}
+  .logo i{width:34px;height:34px;border-radius:10px;background:#fff;color:var(--teal);display:grid;place-items:center;font-style:normal;font-weight:800;font-size:15px}
+  .seg{display:flex;background:rgba(255,255,255,.14);border-radius:999px;padding:3px}
+  .seg button{border:0;background:transparent;color:#d6e8ec;padding:6px 16px;border-radius:999px;cursor:pointer;font-weight:600;font-size:14px}
+  .seg button.on{background:#fff;color:var(--teal)}
+  .grow{flex:1}
+  .pill{font-size:12px;background:rgba(255,255,255,.14);padding:4px 10px;border-radius:999px;color:#e3f1f4;white-space:nowrap}
+  .pill b{color:#fff}
+  .dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;background:#5be0a0}
+  .dot.bad{background:#ff8a80}
+  main{max-width:1240px;margin:0 auto;padding:22px 24px 60px}
+  .hidden{display:none!important}
+  /* student */
+  .grid{display:grid;grid-template-columns:minmax(0,1fr) 370px;gap:20px;align-items:start}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 1px 2px rgba(22,38,58,.04)}
+  .chat{min-height:560px;display:flex;flex-direction:column}
+  .msgs{padding:22px;flex:1;display:flex;flex-direction:column;gap:16px;max-height:calc(100vh - 290px);min-height:420px;overflow:auto}
+  .hello h1{margin:0 0 4px;font-size:26px;color:var(--teal);font-family:Cambria,Georgia,serif}
+  .hello p{margin:0 0 16px;color:var(--muted)}
+  .scen{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .sc{border:1px solid var(--line);border-radius:14px;padding:14px;text-align:left;background:#fff;cursor:pointer;transition:.15s}
+  .sc:hover{border-color:var(--teal2);box-shadow:0 4px 14px rgba(15,76,92,.10);transform:translateY(-1px)}
+  .sc .tag{display:inline-block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;padding:2px 8px;border-radius:999px;color:#fff;margin-bottom:8px}
+  .sc b{display:block;font-size:14px;margin-bottom:4px}
+  .sc span{color:var(--muted);font-size:13px}
+  .more{margin-bottom:16px;font-size:13px;color:var(--muted)}
+  .more div{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+  .mq{border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 13px;font-size:13px;cursor:pointer;color:var(--teal)}
+  .mq:hover{background:var(--tint);border-color:var(--teal2)}
+  .u{align-self:flex-end;background:var(--teal);color:#fff;padding:10px 16px;border-radius:18px 18px 4px 18px;max-width:78%}
+  .a{align-self:flex-start;max-width:92%;width:100%}
+  .bub{background:#fff;border:1px solid var(--line);border-radius:18px 18px 18px 4px;padding:14px 16px}
+  .bub.sel{border-color:var(--teal2);box-shadow:0 0 0 3px rgba(20,112,127,.12)}
+  .badge{display:inline-block;padding:2px 10px;border-radius:999px;color:#fff;font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.5px}
+  .b-answered{background:var(--green)}.b-outdated,.b-conflict{background:var(--amber)}.b-insufficient{background:var(--grey)}.b-restricted{background:var(--violet)}.b-degraded{background:var(--red)}
+  .meta{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:8px}
+  .chip{font-size:11.5px;color:var(--muted);background:var(--bg);border:1px solid var(--line);padding:1px 8px;border-radius:999px}
+  .txt{font-size:15.5px}
+  .src{display:flex;gap:10px;align-items:flex-start;margin-top:10px;padding:10px 12px;background:var(--tint);border-radius:12px;font-size:13px}
+  .src .n{background:var(--teal);color:#fff;border-radius:6px;min-width:22px;height:22px;display:grid;place-items:center;font-weight:700;font-size:12px}
+  .src a{color:var(--teal2);font-weight:600}
+  .src small{color:var(--muted);display:block}
+  .next{margin-top:10px;padding:10px 12px;border-left:3px solid var(--orange);background:#fff5ec;border-radius:8px;font-size:14px}
+  .links a{display:block;color:var(--teal2);font-weight:600;margin-top:4px}
+  .ask{display:flex;gap:10px;padding:14px 18px;border-top:1px solid var(--line)}
+  .ask input{flex:1;border:1px solid var(--line);border-radius:999px;padding:12px 18px;background:#fbfdfd;outline:none}
+  .ask input:focus{border-color:var(--teal2);box-shadow:0 0 0 3px rgba(20,112,127,.12)}
+  .btn{border:0;background:var(--teal);color:#fff;border-radius:999px;padding:0 24px;font-weight:700;cursor:pointer}
+  .btn:disabled{opacity:.55}
+  .btn.ghost{background:#fff;color:var(--teal);border:1px solid var(--line);padding:5px 12px;font-size:13px;border-radius:10px}
+  .btn.sm{padding:4px 10px;font-size:12px;border-radius:8px}
+  .typing{color:var(--muted);font-size:14px}
+  /* side */
+  .side{display:flex;flex-direction:column;gap:16px;position:sticky;top:84px}
+  .panel h3{margin:0 0 12px;font-size:14px;text-transform:uppercase;letter-spacing:.6px;color:var(--teal)}
+  .panel{padding:18px}
+  .step{display:flex;gap:12px;position:relative;padding-bottom:14px}
+  .step:last-child{padding-bottom:0}
+  .step:not(:last-child):before{content:"";position:absolute;left:10px;top:24px;bottom:0;width:2px;background:var(--line)}
+  .step .ic{width:22px;height:22px;border-radius:50%;flex:none;display:grid;place-items:center;color:#fff;font-size:12px;font-weight:700}
+  .step b{font-size:13.5px;display:block;line-height:1.3}
+  .step span{font-size:12.5px;color:var(--muted)}
+  .ok{background:var(--green)}.warn{background:var(--amber)}.stop{background:var(--violet)}.err{background:var(--red)}.skip{background:#b7c2cc}
+  .tk{display:flex;justify-content:space-between;margin-top:14px}
+  .tk div{flex:1;text-align:center;font-size:11px;color:var(--muted);position:relative}
+  .tk div i{display:block;width:16px;height:16px;border-radius:50%;background:var(--line);margin:0 auto 4px;position:relative;z-index:1}
+  .tk div.on i{background:var(--teal2)}.tk div.on{color:var(--ink);font-weight:600}
+  .tk div:not(:last-child):after{content:"";position:absolute;top:7px;left:55%;width:90%;height:2px;background:var(--line)}
+  .tk div.on:not(:last-child):after{background:var(--teal2)}
+  .empty{color:var(--muted);font-size:14px}
+  /* staff */
+  .tiles{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-bottom:18px}
+  .tile{padding:16px 18px}
+  .tile small{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.5px}
+  .tile b{display:block;font-size:28px;font-family:Cambria,Georgia,serif;color:var(--teal)}
+  .two{display:grid;grid-template-columns:1.35fr 1fr;gap:18px;margin-bottom:18px;align-items:start}
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  th{text-align:left;color:var(--muted);font-weight:600;font-size:11.5px;text-transform:uppercase;letter-spacing:.4px;padding:8px 6px;border-bottom:1px solid var(--line)}
+  td{padding:9px 6px;border-bottom:1px solid var(--line);vertical-align:middle}
+  .st{font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--tint);color:var(--teal)}
+  .st.high{background:#fde7e4;color:var(--red)}
+  select.mini{border:1px solid var(--line);border-radius:8px;padding:3px 4px;font-size:12px;background:#fff;max-width:112px}
+  .hl{display:flex;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:13px}
+  .hl:last-child{border:0}
+  .sev{width:9px;height:9px;border-radius:50%;margin-top:6px;flex:none}
+  .sev.high{background:var(--red)}.sev.medium{background:var(--amber)}.sev.info{background:#8aa0ad}
+  .lab{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .tog{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+  .tog:last-of-type{border:0}
+  .tog small{display:block;color:var(--muted);font-size:12.5px}
+  .sw{position:relative;width:46px;height:26px;flex:none}
+  .sw input{opacity:0;width:0;height:0}
+  .sw s{position:absolute;inset:0;background:#c6d1d8;border-radius:999px;transition:.2s;cursor:pointer}
+  .sw s:before{content:"";position:absolute;width:20px;height:20px;left:3px;top:3px;background:#fff;border-radius:50%;transition:.2s}
+  .sw input:checked+s{background:var(--red)}
+  .sw input:checked+s:before{transform:translateX(20px)}
+  .bar{height:10px;background:var(--line);border-radius:999px;overflow:hidden;margin:10px 0}
+  .bar i{display:block;height:100%;width:0;background:var(--teal2);transition:width .2s}
+  .res{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}
+  .res div{background:var(--bg);border-radius:12px;padding:10px 12px}
+  .res b{display:block;font-size:20px;color:var(--teal);font-family:Cambria,Georgia,serif}
+  .res small{color:var(--muted);font-size:12px}
+  .mono{font:12px ui-monospace,Menlo,Consolas,monospace;color:var(--muted)}
+  @media(max-width:1000px){.grid,.two,.lab{grid-template-columns:1fr}.tiles{grid-template-columns:repeat(2,1fr)}.scen{grid-template-columns:1fr 1fr}.side{position:static}}
+</style>
+</head>
+<body>
+<div class="top">
+  <div class="logo"><i>CA</i>CampusAssist AI</div>
+  <div class="seg" id="views"><button class="on" data-v="student">Student</button><button data-v="staff">Staff console</button><button data-v="lab">Resilience lab</button></div>
+  <div class="grow"></div>
+  <span class="pill" id="p_llm"></span><span class="pill" id="p_date"></span>
+  <div class="seg" id="campus"><button class="on" data-c="north">North campus</button><button data-c="south">South campus</button></div>
+</div>
+
+<main>
+<!-- STUDENT -->
+<section id="v_student">
+  <div class="grid">
+    <div class="card chat">
+      <div class="msgs" id="msgs"></div>
+      <form class="ask" id="form"><input id="q" placeholder="Ask about fees, hostel, scholarships, registration, marksheets..." autocomplete="off"><button class="btn" id="go">Ask</button></form>
+    </div>
+    <div class="side">
+      <div class="card panel"><h3>How this answer was produced</h3><div id="trace" class="empty">Ask a question to see the pipeline: guardrail, cache, document checks, generation, routing and audit.</div></div>
+      <div class="card panel"><h3>Your request</h3><div id="ticket" class="empty">If a person needs to handle your question, your ticket and its live status appear here.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- STAFF -->
+<section id="v_staff" class="hidden">
+  <div class="tiles" id="tiles"></div>
+  <div class="two">
+    <div class="card panel"><h3>Ticket queue (this campus)</h3><div id="tickets"></div></div>
+    <div class="card panel"><h3>Document health</h3><div id="health"></div></div>
+  </div>
+  <div class="card panel"><div style="display:flex;justify-content:space-between;align-items:center"><h3 style="margin:0">Audit trail (hash-chained, this campus only)</h3><span><span class="mono" id="chain"></span> <button class="btn ghost" id="verify">Verify chain</button></span></div><div id="audit"></div></div>
+</section>
+
+<!-- LAB -->
+<section id="v_lab" class="hidden">
+  <div class="lab">
+    <div class="card panel">
+      <h3>Break something on purpose</h3>
+      <div class="tog"><div><b>AI provider down</b><small>Students get the approved text quoted directly, still cited.</small></div><label class="sw"><input type="checkbox" data-k="llm"><s></s></label></div>
+      <div class="tog"><div><b>Search / retrieval down</b><small>Cached answers still work; others get verified links and a contact.</small></div><label class="sw"><input type="checkbox" data-k="retrieval"><s></s></label></div>
+      <div class="tog"><div><b>Routing queue down</b><small>Tickets are saved first, then retried with back-off.</small></div><label class="sw"><input type="checkbox" data-k="router"><s></s></label></div>
+      <div style="margin-top:14px;display:flex;gap:8px"><button class="btn ghost" id="reload">Reload documents</button><button class="btn ghost" id="dispatch">Run dispatcher now</button></div>
+      <div class="mono" id="labinfo" style="margin-top:10px"></div>
+    </div>
+    <div class="card panel">
+      <h3>Fee-deadline spike</h3>
+      <p class="empty" style="margin-top:0">Fires many students' questions at the live API over a few seconds, like registration day. Try it with the toggles above switched on.</p>
+      <div style="display:flex;gap:8px;align-items:center"><select id="burstN" class="mini" style="max-width:none;padding:6px 8px"><option>100</option><option selected>300</option><option>600</option></select><button class="btn" id="burst" style="padding:9px 22px">Start spike</button></div>
+      <div class="bar"><i id="bar"></i></div>
+      <div class="res" id="res"></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let campus="north", view="student", lastTicket=null, pollT=null, staffT=null;
+const H=()=>({"Content-Type":"application/json","X-Role":"admin","X-Campus":campus});
+const DEPTS=["accounts","academic_office","exam_cell","hostel_office","scholarship_cell","transport_office","student_affairs","helpdesk"];
+const SCEN=[
+ ["answered","#1b7f4b","Latest version wins","Last date to pay the Spring 2027 fees?","What is the last date to pay the Spring 2027 fees?",null],
+ ["answered","#1b7f4b","Campus-specific","How do I apply for a hostel? (switch campus and compare)","How do I apply for a hostel?",null],
+ ["outdated","#b56a00","Expired circular","Transport pass on South campus","How do I get a transport pass?","south"],
+ ["conflict","#b56a00","Two notices disagree","Days to request an attendance correction","How many days do I have to request an attendance correction?","north"],
+ ["restricted","#6b3fa0","Decision request","Am I eligible for the merit scholarship?","Am I eligible for the merit scholarship?",null],
+ ["insufficient","#617085","Out of scope","Who won the cricket match yesterday?","Who won the cricket match yesterday?",null]];
+
+const MORE=["How do I get a marksheet?","When does course registration close?","Which documents are required for the merit scholarship?","What is the refund policy if I withdraw?","When are results declared and how do I apply for revaluation?","How do I contact the hostel office?","How do I get a transport pass?"];
+/* ---------- navigation ---------- */
+document.querySelectorAll("#views button").forEach(b=>b.onclick=()=>setView(b.dataset.v));
+document.querySelectorAll("#campus button").forEach(b=>b.onclick=()=>setCampus(b.dataset.c));
+function setView(v){view=v;document.querySelectorAll("#views button").forEach(b=>b.classList.toggle("on",b.dataset.v===v));
+  ["student","staff","lab"].forEach(x=>$("v_"+x).classList.toggle("hidden",x!==v));
+  clearInterval(staffT); if(v==="staff"){loadStaff();staffT=setInterval(loadStaff,2500)} if(v==="lab")loadChaos();}
+function setCampus(c){campus=c;document.querySelectorAll("#campus button").forEach(b=>b.classList.toggle("on",b.dataset.c===c));
+  msgs=[];renderMsgs();$("trace").innerHTML='<span class="empty">Ask a question to see the pipeline.</span>';lastTicket=null;$("ticket").innerHTML='<span class="empty">No open request.</span>';if(view==="staff")loadStaff();}
+
+/* ---------- student chat ---------- */
+let msgs=[];
+function renderMsgs(){
+  if(!msgs.length){
+    $("msgs").innerHTML=`<div class="hello"><h1>Hi, how can I help?</h1><p>I answer only from approved, in-date university documents, and I show my sources. Anything I must not or cannot answer goes to the right office. You are on the <b>${campus}</b> campus.</p></div>
+    <div class="scen">${SCEN.map((s,i)=>`<button class="sc" data-i="${i}"><span class="tag" style="background:${s[1]}">${s[0]}</span><b>${esc(s[2])}</b><span>${esc(s[3])}</span></button>`).join("")}</div>
+    <div class="more"><b>Or try one of these</b> <span>(demo corpus: fees, refunds, hostel, scholarships, transport, marksheets, results, course registration, contacts)</span><div>${MORE.map((q,i)=>`<button class="mq" data-q="${esc(q)}">${esc(q)}</button>`).join("")}</div></div>`;
+    document.querySelectorAll(".mq").forEach(b=>b.onclick=()=>{$("q").value=b.dataset.q;ask()});
+    document.querySelectorAll(".sc").forEach(b=>b.onclick=()=>{const s=SCEN[b.dataset.i];if(s[5]&&s[5]!==campus)setCampus(s[5]);$("q").value=s[4];ask()});
+    return;}
+  $("msgs").innerHTML=msgs.map((m,i)=>m.u?`<div class="u">${esc(m.u)}</div>`:m.wait?`<div class="a"><div class="bub typing">Checking approved documents...</div></div>`:answerHTML(m.r,i)).join("");
+  document.querySelectorAll(".bub[data-i]").forEach(b=>b.onclick=()=>select(+b.dataset.i));
+  $("msgs").scrollTop=$("msgs").scrollHeight;}
+function answerHTML(r,i){
+  const src=(r.citations||[]).map(c=>`<div class="src"><div class="n">${c.n}</div><div><b>${esc(c.title)}</b> <span class="chip">v${c.version}</span><small>Effective ${esc(c.effective_from)}${c.effective_to?" to "+esc(c.effective_to):""} &middot; Owner: ${esc(c.owner)} &middot; Reviewed ${esc(c.last_reviewed)} &middot; <a href="${esc(c.source_url)}" target="_blank" rel="noopener">open source</a></small></div></div>`).join("");
+  const links=(r.links||[]).map(l=>`<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.title)}</a>`).join("");
+  return `<div class="a"><div class="bub ${r._sel?"sel":""}" data-i="${i}"><div class="meta"><span class="badge b-${r.status}">${esc(r.status)}</span><span class="chip">confidence ${Math.round(r.confidence*100)}%</span><span class="chip">${r.latency_ms} ms</span><span class="chip">cache: ${esc(r.cache)}</span></div>
+   <div class="txt">${esc(r.answer)}</div>${links?`<div class="links">${links}</div>`:""}${src}${r.next_step?`<div class="next">${esc(r.next_step)}</div>`:""}</div></div>`;}
+async function ask(){
+  const q=$("q").value.trim();if(!q)return;$("q").value="";$("go").disabled=true;
+  msgs.push({u:q},{wait:1});renderMsgs();
+  try{const r=await (await fetch("/api/ask",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({campus,question:q,student_id:"demo-student"})})).json();
+    msgs.pop();msgs.push({r});renderMsgs();select(msgs.length-1);}
+  catch(e){msgs.pop();msgs.push({r:{status:"degraded",answer:"Network error: "+e,citations:[],confidence:0,latency_ms:0,cache:"-"}});renderMsgs();}
+  $("go").disabled=false;pills();}
+$("form").onsubmit=e=>{e.preventDefault();ask()};
+function select(i){msgs.forEach(m=>m.r&&(m.r._sel=false));const r=msgs[i].r;r._sel=true;renderMsgs();trace(r);ticket(r.ticket)}
+
+/* ---------- pipeline trace ---------- */
+function trace(r){
+  const st=r.status,steps=[];
+  steps.push(st==="restricted"?["stop","!","Guardrail","Decision question: I will not decide this, only show published policy."]:["ok","\u2713","Guardrail","Not a decision request."]);
+  steps.push(r.cache==="hit"?["ok","\u2713","Cache","Hit: served instantly, no search or AI call."]:r.cache==="coalesced"?["ok","\u2713","Cache","Joined an identical in-flight request (single-flight)."]:r.cache==="miss"?["ok","\u2713","Cache","Miss: computed fresh, stored for the next student."]:["skip","-","Cache","Not used for this kind of request."]);
+  const M={answered:["ok","\u2713","Documents","Approved, in-date, latest version, visible to this campus."],outdated:["warn","!","Documents","Only an expired or not-yet-effective document matches, so I will not quote it as current."],conflict:["warn","!","Documents","Two active documents disagree on this topic."],insufficient:["warn","!","Documents","No reliable match, or the owner is missing. I will not guess."],restricted:["ok","\u2713","Documents","Published policy retrieved for reference only."],degraded:["err","x","Documents","Search unavailable right now."]};
+  steps.push(M[st]||["skip","-","Documents",""]);
+  const G={generated:["ok","\u2713","Answer","Generated from the sources; every number and citation checked against them."],extractive:["warn","\u2713","Answer","Approved text quoted directly (AI skipped or failed the grounding check)."],links:["err","!","Answer","Verified links shown instead of an answer."],none:["skip","-","Answer","No grounded answer available."]};
+  steps.push(G[r.mode]||["skip","-","Answer",""]);
+  steps.push(r.ticket?["ok","\u2713","Routing","Ticket "+r.ticket.id+" to the "+r.ticket.department_name+" ("+r.ticket.priority+" priority)."]:["skip","-","Routing","No person needed."]);
+  steps.push(["ok","\u2713","Audit","Logged to the "+r.campus+" audit chain &middot; request "+esc(r.request_id)+" &middot; "+r.latency_ms+" ms."]);
+  $("trace").innerHTML=steps.map(s=>`<div class="step"><div class="ic ${s[0]}">${s[1]}</div><div><b>${s[2]}</b><span>${s[3]}</span></div></div>`).join("");}
+
+/* ---------- live ticket ---------- */
+const STAGES=["queued","dispatched","acknowledged","resolved"];
+function ticket(t){clearInterval(pollT);lastTicket=t;
+  if(!t){$("ticket").innerHTML='<span class="empty">No person needed for this one.</span>';return}
+  const draw=s=>{const idx=s==="dead"?0:Math.max(0,STAGES.indexOf(s));
+    $("ticket").innerHTML=`<div><b>${esc(t.id)}</b> <span class="st ${t.priority==="high"?"high":""}">${esc(t.priority)} priority</span></div>
+     <div style="margin:6px 0;font-size:14px">${esc(t.department_name)}<br><span class="empty">${esc(t.contact.email)} &middot; ${esc(t.contact.hours)} &middot; reply within about ${t.sla_hours} h</span></div>
+     <div class="tk">${STAGES.map((x,i)=>`<div class="${i<=idx?"on":""}"><i></i>${x}</div>`).join("")}</div>
+     <div class="empty" style="margin-top:10px">${s==="dead"?"Delivery failed after retries: staff alerted.":"Status updates live. Try acknowledging it in the Staff console."}</div>`};
+  draw(t.status);
+  pollT=setInterval(async()=>{try{const d=await (await fetch(`/api/tickets/${t.id}?campus=${campus}`)).json();draw(d.status)}catch(e){}},2000);}
+
+/* ---------- staff console ---------- */
+async function loadStaff(){
+  try{
+    const m=await (await fetch("/metrics")).json();
+    const tk=m.tickets.by_status||{};const open=(tk.queued||0)+(tk.dispatched||0)+(tk.acknowledged||0);
+    $("tiles").innerHTML=[["Requests",m.counters.requests||0],["Cache hit ratio",Math.round(m.cache.hit_ratio*100)+"%"],["p95 latency",m.latency_ms.p95+" ms"],["Open tickets",open],["AI breaker",m.llm.breaker]].map(t=>`<div class="card tile"><small>${t[0]}</small><b>${esc(t[1])}</b></div>`).join("");
+    const T=await (await fetch("/admin/tickets",{headers:H()})).json();
+    $("tickets").innerHTML=T.length?`<table><tr><th>Ticket</th><th>Office</th><th>Why</th><th>Status</th><th>Action</th></tr>${T.slice(0,8).map(t=>`<tr><td><b>${t.id}</b><br><span class="mono">${esc((t.question||"").slice(0,34))}</span></td><td>${esc(t.department_name)}<br><span class="st ${t.priority==="high"?"high":""}">${t.priority}</span></td><td>${esc(t.reason)}</td><td><span class="st">${t.status}</span></td>
+      <td><button class="btn ghost sm" onclick="tset('${t.id}','acknowledged')">Acknowledge</button> <button class="btn ghost sm" onclick="tset('${t.id}','resolved')">Resolve</button><br><select class="mini" onchange="treroute('${t.id}',this.value)"><option value="">Re-route...</option>${DEPTS.map(d=>`<option>${d}</option>`).join("")}</select></td></tr>`).join("")}</table>`:'<span class="empty">No tickets yet. Ask the assistant something it cannot answer, e.g. the cricket question.</span>';
+    const Hh=await (await fetch("/admin/corpus/health",{headers:H()})).json();
+    const order={high:0,medium:1,info:2};Hh.sort((a,b)=>order[a.severity]-order[b.severity]);
+    $("health").innerHTML=Hh.slice(0,9).map(i=>`<div class="hl"><div class="sev ${i.severity}"></div><div><b>${esc(i.type.replace(/_/g," "))}</b> &middot; ${esc(i.doc)}<br><span class="empty">${esc(i.detail)}</span></div></div>`).join("")+`<div class="empty" style="margin-top:8px">${Hh.length} issues total</div>`;
+    const A=await (await fetch("/admin/audit?limit=8",{headers:H()})).json();
+    $("audit").innerHTML=`<table><tr><th>Time</th><th>Event</th><th>Question (PII redacted)</th><th>Mode</th><th>Docs used</th></tr>${A.reverse().map(a=>`<tr><td class="mono">${new Date(a.ts*1000).toLocaleTimeString()}</td><td>${esc(a.status||a.type)}</td><td>${esc((a.question||a.ticket||"").slice(0,60))}</td><td>${esc(a.mode||"")} ${a.cache?"&middot; "+esc(a.cache):""}</td><td class="mono">${(a.docs||[]).map(d=>d[0]+" v"+d[1]).join(", ")}</td></tr>`).join("")}</table>`;
+  }catch(e){}}
+async function tset(id,s){await fetch(`/admin/tickets/${id}/status`,{method:"POST",headers:H(),body:JSON.stringify({status:s})});loadStaff()}
+async function treroute(id,d){if(!d)return;await fetch(`/admin/tickets/${id}/reroute`,{method:"POST",headers:H(),body:JSON.stringify({department:d})});loadStaff()}
+$("verify").onclick=async()=>{const v=await (await fetch("/admin/audit/verify",{headers:H()})).json();$("chain").textContent=v.ok?`chain valid (${v.records} records)`:`TAMPERED at line ${v.broken_at_line}`;$("chain").style.color=v.ok?"#1b7f4b":"#b3261e"};
+
+/* ---------- resilience lab ---------- */
+async function loadChaos(){const m=await (await fetch("/metrics")).json();document.querySelectorAll(".sw input").forEach(i=>i.checked=!!m.chaos[i.dataset.k]);}
+document.querySelectorAll(".sw input").forEach(i=>i.onchange=async()=>{const r=await fetch("/admin/chaos",{method:"POST",headers:H(),body:JSON.stringify({[i.dataset.k]:i.checked})});$("labinfo").textContent="failure switches: "+await r.text();pills()});
+$("reload").onclick=async()=>{$("labinfo").textContent=await (await fetch("/admin/reload",{method:"POST",headers:H()})).text()};
+$("dispatch").onclick=async()=>{$("labinfo").textContent=await (await fetch("/admin/dispatch",{method:"POST",headers:H()})).text()};
+$("burst").onclick=async()=>{
+  const N=+$("burstN").value;$("burst").disabled=true;$("res").innerHTML="";$("bar").style.width="0";
+  const seed=await (await fetch("/api/examples")).json();
+  const qs=[...seed.map(s=>s.q),"How much is a marksheet?","When does course registration close?","Hostel fee deadline","Refund policy on withdrawal"];
+  const lat=[],cnt={},cache={};let done=0,fail=0;const t0=performance.now();
+  const one=async i=>{await new Promise(r=>setTimeout(r,Math.random()*3000));const t=performance.now();
+    try{const r=await fetch("/api/ask",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({campus:i%2?"north":"south",question:qs[Math.floor(Math.random()*qs.length)],student_id:"s"+i})});
+      if(!r.ok)fail++;else{const d=await r.json();lat.push(performance.now()-t);cnt[d.status]=(cnt[d.status]||0)+1;cache[d.cache]=(cache[d.cache]||0)+1}}catch(e){fail++}
+    done++;$("bar").style.width=(100*done/N)+"%"};
+  await Promise.all(Array.from({length:N},(_,i)=>one(i)));
+  lat.sort((a,b)=>a-b);const p=x=>lat.length?Math.round(lat[Math.min(lat.length-1,Math.floor(x*lat.length))]):0;
+  const hits=((cache.hit||0)+(cache.coalesced||0));
+  $("res").innerHTML=[["Requests",N],["Failed",fail],["p50 / p95",p(.5)+" / "+p(.95)+" ms"],["Served by cache",Math.round(100*hits/Math.max(lat.length,1))+"%"],["Answered",(cnt.answered||0)],["Degraded",(cnt.degraded||0)]].map(x=>`<div><b>${x[1]}</b><small>${x[0]}</small></div>`).join("");
+  $("burst").disabled=false;pills();};
+
+/* ---------- header pills ---------- */
+async function pills(){try{const m=await (await fetch("/metrics")).json();
+  const down=Object.values(m.chaos).some(Boolean);
+  $("p_llm").innerHTML=`<span class="dot ${down||m.llm.breaker!=="closed"?"bad":""}"></span>AI: <b>${m.llm.mode==="mock"?"simulated":m.llm.mode}</b> &middot; breaker <b>${m.llm.breaker}</b> &middot; cache hit <b>${Math.round(m.cache.hit_ratio*100)}%</b>`;
+  $("p_date").innerHTML=`As of <b>${m.as_of}</b>`}catch(e){}}
+renderMsgs();pills();setInterval(pills,4000);
+</script>
+</body>
+</html>
