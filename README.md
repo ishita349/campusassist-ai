@@ -122,7 +122,7 @@ Document front matter (the "ownership, effective dates and invalidation" rules):
 
 Auth is **simulated** with `X-Role` / `X-Campus` / `X-Dept` headers. In production these come from verified SSO claims, never from the client.
 
-## What is simulated / not built (be honest about it)
+## What is simulated / not built 
 
 - Generator is a simulator by default; live Anthropic path untested. Latency and concurrency of the provider are assumptions.
 - Retrieval is lexical (BM25 + synonyms). No embeddings, no reranker.
