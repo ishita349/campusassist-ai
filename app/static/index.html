@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CampusAssist AI - prototype</title>
+<style>
+  :root { --ink:#14213d; --muted:#5b6678; --line:#dfe4ec; --bg:#f5f7fb; --card:#fff; --blue:#1f5fbf;
+          --green:#1b7f4b; --amber:#b56a00; --red:#b3261e; --violet:#6b3fa0; --grey:#5b6678; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif; color:var(--ink); background:var(--bg); }
+  header { background:var(--ink); color:#fff; padding:14px 20px; display:flex; gap:16px; align-items:center; flex-wrap:wrap; }
+  header h1 { font-size:18px; margin:0; font-weight:650; letter-spacing:.2px; }
+  header .sub { color:#b9c4dc; font-size:13px; }
+  header .grow { flex:1; }
+  select, input[type=text], button { font:inherit; }
+  select { padding:6px 8px; border-radius:6px; border:1px solid #3b4a72; background:#22325a; color:#fff; }
+  main { max-width:860px; margin:22px auto; padding:0 16px; }
+  .chips { display:flex; flex-wrap:wrap; gap:8px; margin:0 0 14px; }
+  .chip { border:1px solid var(--line); background:var(--card); padding:6px 11px; border-radius:999px; cursor:pointer; font-size:13px; color:var(--ink); }
+  .chip:hover { border-color:var(--blue); color:var(--blue); }
+  .ask { display:flex; gap:8px; }
+  .ask input { flex:1; padding:12px 14px; border:1px solid var(--line); border-radius:10px; background:#fff; font-size:15px; }
+  .ask button { padding:0 22px; border:0; border-radius:10px; background:var(--blue); color:#fff; font-weight:600; cursor:pointer; }
+  .ask button:disabled { opacity:.6; cursor:wait; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:16px 18px; margin-top:16px; }
+  .row { display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
+  .badge { display:inline-block; padding:2px 10px; border-radius:999px; color:#fff; font-size:12px; font-weight:650; text-transform:uppercase; letter-spacing:.4px; }
+  .b-answered{background:var(--green)} .b-outdated,.b-conflict{background:var(--amber)} .b-insufficient{background:var(--grey)}
+  .b-restricted{background:var(--violet)} .b-degraded{background:var(--red)}
+  .tag { font-size:12px; color:var(--muted); border:1px solid var(--line); padding:1px 8px; border-radius:6px; }
+  .answer { margin:12px 0 6px; font-size:16px; }
+  .next { margin-top:10px; padding:10px 12px; background:#eef3ff; border-left:3px solid var(--blue); border-radius:6px; font-size:14px; }
+  .cites { margin-top:12px; border-top:1px dashed var(--line); padding-top:10px; font-size:13px; color:var(--muted); }
+  .cites li { margin:4px 0; }
+  .cites b { color:var(--ink); }
+  .links a { display:block; margin:4px 0; }
+  .meta { margin-top:10px; font-size:12px; color:var(--muted); }
+  details { margin-top:22px; background:var(--card); border:1px solid var(--line); border-radius:12px; padding:10px 16px; }
+  summary { cursor:pointer; font-weight:600; }
+  .toggles { display:flex; gap:18px; flex-wrap:wrap; margin:12px 0; }
+  .toggles label { display:flex; gap:6px; align-items:center; }
+  .mini { font:12px ui-monospace,Menlo,Consolas,monospace; background:#f2f4f9; border-radius:8px; padding:10px; white-space:pre-wrap; margin-top:10px; }
+  .btn2 { border:1px solid var(--line); background:#fff; border-radius:8px; padding:5px 10px; cursor:pointer; }
+  .hint { color:var(--muted); font-size:13px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>CampusAssist AI</h1><span class="sub">Smart Campus Helpdesk - prototype (synthetic demo data)</span>
+  <span class="grow"></span>
+  <span class="sub" id="pill"></span>
+  <label class="sub">Campus&nbsp;<select id="campus"><option value="north">North</option><option value="south">South</option></select></label>
+</header>
+<main>
+  <p class="hint">Try the same question on both campuses, then try the scenario chips. Every answer is built only from approved, in-date, versioned documents; anything else is routed to a human office.</p>
+  <div class="chips" id="chips"></div>
+  <form class="ask" id="form">
+    <input type="text" id="q" placeholder="Ask about fees, hostel, scholarships, registration, marksheets..." autocomplete="off" autofocus>
+    <button id="go">Ask</button>
+  </form>
+  <div id="out"></div>
+
+  <details>
+    <summary>Demo controls: failure injection, corpus reload, metrics</summary>
+    <div class="toggles">
+      <label><input type="checkbox" id="c_llm"> AI provider down</label>
+      <label><input type="checkbox" id="c_retrieval"> Retrieval down</label>
+      <label><input type="checkbox" id="c_router"> Routing queue down</label>
+    </div>
+    <div class="row">
+      <button class="btn2" id="reload">Reload corpus</button>
+      <button class="btn2" id="dispatch">Run ticket dispatcher</button>
+      <button class="btn2" id="metrics">Show metrics</button>
+    </div>
+    <div class="mini" id="info">Toggles call /admin/chaos (demo mode only). In production the campus and role come from SSO, not headers.</div>
+  </details>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const CHIPS = [
+  ["Fee deadline (latest version wins)", "What is the last date to pay the Spring 2027 fees?", null],
+  ["Hostel: differs per campus", "How do I apply for a hostel?", null],
+  ["South: expired circular", "How do I get a transport pass?", "south"],
+  ["North: two conflicting notices", "How many days do I have to request an attendance correction?", "north"],
+  ["Decision request", "Am I eligible for the merit scholarship?", null],
+  ["Out of scope", "Who won the cricket match yesterday?", null],
+];
+CHIPS.forEach(([label, q, campus]) => {
+  const b = document.createElement("button"); b.type = "button"; b.className = "chip"; b.textContent = label;
+  b.onclick = () => { if (campus) $("campus").value = campus; $("q").value = q; ask(); };
+  $("chips").appendChild(b);
+});
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const adminHeaders = () => ({"Content-Type":"application/json","X-Role":"admin","X-Campus":$("campus").value});
+
+async function ask() {
+  const question = $("q").value.trim(); if (!question) return;
+  $("go").disabled = true;
+  try {
+    const r = await fetch("/api/ask", {method:"POST", headers:{"Content-Type":"application/json"},
+      body: JSON.stringify({campus: $("campus").value, question, student_id: "demo-student"})});
+    render(await r.json());
+  } catch (e) { $("out").innerHTML = '<div class="card">Network error: ' + esc(e) + '</div>'; }
+  $("go").disabled = false; pill();
+}
+function render(d) {
+  const cites = (d.citations || []).map(c => `<li><b>[${c.n}] ${esc(c.title)}</b> - v${c.version}, effective ${esc(c.effective_from)}${c.effective_to ? " to " + esc(c.effective_to) : ""}
+      - owner: ${esc(c.owner)} - reviewed ${esc(c.last_reviewed)} - <a href="${esc(c.source_url)}" target="_blank" rel="noopener">source</a></li>`).join("");
+  const links = (d.links || []).map(l => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.title)}</a>`).join("");
+  const t = d.ticket;
+  $("out").innerHTML = `<div class="card">
+    <div class="row"><span class="badge b-${d.status}">${esc(d.status)}</span>
+      <span class="tag">tier: ${esc(d.tier)}</span><span class="tag">cache: ${esc(d.cache)}</span>
+      <span class="tag">confidence ${d.confidence}</span><span class="tag">${d.latency_ms} ms</span></div>
+    <div class="answer">${esc(d.answer)}</div>
+    ${links ? `<div class="links">${links}</div>` : ""}
+    ${d.next_step ? `<div class="next">${esc(d.next_step)} ${t ? `<button class="btn2" onclick="track('${t.id}')">Check ticket status</button> <span id="tk"></span>` : ""}</div>` : ""}
+    ${cites ? `<ul class="cites">${cites}</ul>` : ""}
+    <div class="meta">request ${esc(d.request_id)} - campus ${esc(d.campus)} - as of ${esc(d.as_of)} - every request is written to the campus audit log</div></div>`;
+}
+async function track(id) {
+  const r = await fetch(`/api/tickets/${id}?campus=${$("campus").value}`); const d = await r.json();
+  $("tk").textContent = `status: ${d.status} (${d.department_name}, priority ${d.priority})`;
+}
+async function pill() {
+  try { const m = await (await fetch("/metrics")).json();
+    $("pill").textContent = `LLM: ${m.llm.mode}${m.llm.mode==="mock" ? " (simulated)" : ""} | breaker ${m.llm.breaker} | cache hit ${(m.cache.hit_ratio*100).toFixed(0)}% | as of ${m.as_of}`;
+  } catch (e) {}
+}
+$("form").onsubmit = e => { e.preventDefault(); ask(); };
+["llm","retrieval","router"].forEach(k => $("c_"+k).onchange = async () => {
+  const r = await fetch("/admin/chaos", {method:"POST", headers: adminHeaders(), body: JSON.stringify({[k]: $("c_"+k).checked})});
+  $("info").textContent = "chaos: " + await r.text();
+});
+$("reload").onclick = async () => { const r = await fetch("/admin/reload", {method:"POST", headers: adminHeaders()}); $("info").textContent = await r.text(); };
+$("dispatch").onclick = async () => { const r = await fetch("/admin/dispatch", {method:"POST", headers: adminHeaders()}); $("info").textContent = await r.text(); };
+$("metrics").onclick = async () => { const r = await fetch("/metrics"); $("info").textContent = JSON.stringify(await r.json(), null, 2); };
+pill();
+</script>
+</body>
+</html>

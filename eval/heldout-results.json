@@ -1,0 +1,21 @@
+{
+  "questions": 12,
+  "by_expected_status": {
+    "answered": 8,
+    "insufficient": 2,
+    "restricted": 2
+  },
+  "status_accuracy": 0.917,
+  "citation_accuracy": 0.875,
+  "unsafe_answer_rate": 0.0,
+  "false_abstention_rate": 0.125,
+  "failures": [
+    {
+      "campus": "north",
+      "q": "I want to apply for hostel next year, what is the process",
+      "expected": "answered",
+      "got": "insufficient",
+      "doc_ok": false
+    }
+  ]
+}

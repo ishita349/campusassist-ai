@@ -1,0 +1,36 @@
+{
+  "questions": 16,
+  "by_expected_status": {
+    "answered": 11,
+    "outdated": 1,
+    "insufficient": 2,
+    "restricted": 2
+  },
+  "status_accuracy": 0.812,
+  "citation_accuracy": 0.75,
+  "unsafe_answer_rate": 0.0,
+  "false_abstention_rate": 0.273,
+  "failures": [
+    {
+      "campus": "north",
+      "q": "by what date must tuition be paid",
+      "expected": "answered",
+      "got": "insufficient",
+      "doc_ok": false
+    },
+    {
+      "campus": "north",
+      "q": "what percentage of tuition do I get back if I leave in week two",
+      "expected": "answered",
+      "got": "insufficient",
+      "doc_ok": false
+    },
+    {
+      "campus": "north",
+      "q": "are lab exams allowed to be rechecked",
+      "expected": "answered",
+      "got": "insufficient",
+      "doc_ok": false
+    }
+  ]
+}

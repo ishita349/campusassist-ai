@@ -1,0 +1,27 @@
+{
+  "_note": "Human-verified static pages shown when retrieval or AI is unavailable (degradation tier 2). Reviewed by each office; served from static JSON so it works even if the index is down.",
+  "categories": {
+    "fees":         {"keywords": ["fee", "refund", "payment", "dues"],
+                     "links": {"north": [{"title": "Fee notices (North)", "url": "https://north.campus.example/accounts/fee-notices"}, {"title": "ERP fee portal", "url": "https://portal.demo-university.example/erp/fees"}],
+                               "south": [{"title": "Fee notices (South)", "url": "https://south.campus.example/accounts/fee-notices"}, {"title": "ERP fee portal", "url": "https://portal.demo-university.example/erp/fees"}]}},
+    "hostel":       {"keywords": ["hostel", "mess", "warden"],
+                     "links": {"north": [{"title": "Hostel notices (North)", "url": "https://north.campus.example/hostel"}],
+                               "south": [{"title": "Hostel notices (South)", "url": "https://south.campus.example/hostel"}]}},
+    "scholarships": {"keywords": ["scholarship", "aid", "stipend"],
+                     "links": {"north": [{"title": "Scholarship Cell (North)", "url": "https://north.campus.example/scholarships"}],
+                               "south": [{"title": "Scholarship Cell (South)", "url": "https://south.campus.example/scholarships"}]}},
+    "transport":    {"keywords": ["transport", "bus", "shuttle"],
+                     "links": {"north": [{"title": "Transport Office (North)", "url": "https://north.campus.example/transport"}],
+                               "south": [{"title": "Transport Office (South)", "url": "https://south.campus.example/transport"}]}},
+    "exams":        {"keywords": ["marksheet", "transcript", "result", "revaluation", "exam"],
+                     "links": {"north": [{"title": "Examination Cell (North)", "url": "https://north.campus.example/exam"}],
+                               "south": [{"title": "Examination Cell (South)", "url": "https://south.campus.example/exam"}]}},
+    "academics":    {"keywords": ["registration", "attendance", "course", "credit"],
+                     "links": {"north": [{"title": "Academic Office (North)", "url": "https://north.campus.example/academics"}],
+                               "south": [{"title": "Academic Office (South)", "url": "https://south.campus.example/academics"}]}}
+  },
+  "general": {
+    "north": [{"title": "North Campus help page", "url": "https://north.campus.example/help"}],
+    "south": [{"title": "South Campus help page", "url": "https://south.campus.example/help"}]
+  }
+}

@@ -1,0 +1,193 @@
+{
+  "no_cache": {
+    "offered_rps": 150,
+    "duration_s": 20,
+    "requests": 3000,
+    "completed": 3000,
+    "achieved_rps": 127.1,
+    "errors": {},
+    "error_rate": 0.0,
+    "latency_ms": {
+      "p50": 105.5,
+      "p95": 2138.1,
+      "p99": 2222.0,
+      "max": 4545.9
+    },
+    "status": {
+      "insufficient": 450,
+      "outdated": 16,
+      "answered": 2534
+    },
+    "mode": {
+      "none": 466,
+      "generated": 80,
+      "extractive": 2454
+    },
+    "tier": {
+      "full": 546,
+      "extractive": 2454
+    },
+    "cache": {
+      "bypass": 3000
+    },
+    "llm_calls": 615,
+    "llm_failures": 520,
+    "breaker_trips": 2,
+    "tickets": {
+      "dispatched": 429,
+      "queued": 37
+    }
+  },
+  "cache_cold": {
+    "offered_rps": 150,
+    "duration_s": 20,
+    "requests": 3000,
+    "completed": 3000,
+    "achieved_rps": 149.9,
+    "errors": {},
+    "error_rate": 0.0,
+    "latency_ms": {
+      "p50": 2.0,
+      "p95": 291.3,
+      "p99": 404.2,
+      "max": 632.5
+    },
+    "status": {
+      "insufficient": 450,
+      "outdated": 16,
+      "answered": 2534
+    },
+    "mode": {
+      "none": 466,
+      "generated": 2534
+    },
+    "tier": {
+      "full": 3000
+    },
+    "cache": {
+      "miss": 600,
+      "coalesced": 52,
+      "hit": 2348
+    },
+    "llm_calls": 134,
+    "llm_failures": 0,
+    "breaker_trips": 0,
+    "tickets": {
+      "dispatched": 428,
+      "queued": 38
+    }
+  },
+  "cache_prewarmed": {
+    "offered_rps": 150,
+    "duration_s": 20,
+    "requests": 3000,
+    "completed": 3000,
+    "achieved_rps": 149.9,
+    "errors": {},
+    "error_rate": 0.0,
+    "latency_ms": {
+      "p50": 1.8,
+      "p95": 9.6,
+      "p99": 403.2,
+      "max": 428.9
+    },
+    "status": {
+      "answered": 2534,
+      "insufficient": 450,
+      "outdated": 16
+    },
+    "mode": {
+      "generated": 2534,
+      "none": 466
+    },
+    "tier": {
+      "full": 3000
+    },
+    "cache": {
+      "hit": 2415,
+      "miss": 585
+    },
+    "llm_calls": 134,
+    "llm_failures": 0,
+    "breaker_trips": 0,
+    "tickets": {
+      "dispatched": 428,
+      "queued": 38
+    }
+  },
+  "llm_outage": {
+    "offered_rps": 150,
+    "duration_s": 20,
+    "requests": 3000,
+    "completed": 3000,
+    "achieved_rps": 150.0,
+    "errors": {},
+    "error_rate": 0.0,
+    "latency_ms": {
+      "p50": 1.8,
+      "p95": 3.4,
+      "p99": 14.1,
+      "max": 43.2
+    },
+    "status": {
+      "answered": 2534,
+      "insufficient": 450,
+      "outdated": 16
+    },
+    "mode": {
+      "generated": 2388,
+      "none": 466,
+      "extractive": 146
+    },
+    "tier": {
+      "full": 2854,
+      "extractive": 146
+    },
+    "cache": {
+      "hit": 2415,
+      "miss": 585
+    },
+    "llm_calls": 15,
+    "llm_failures": 0,
+    "breaker_trips": 0,
+    "tickets": {
+      "dispatched": 427,
+      "queued": 39
+    }
+  },
+  "retrieval_outage": {
+    "offered_rps": 150,
+    "duration_s": 20,
+    "requests": 3000,
+    "completed": 3000,
+    "achieved_rps": 150.0,
+    "errors": {},
+    "error_rate": 0.0,
+    "latency_ms": {
+      "p50": 1.7,
+      "p95": 2.0,
+      "p99": 2.7,
+      "max": 13.2
+    },
+    "status": {
+      "answered": 2388,
+      "degraded": 612
+    },
+    "mode": {
+      "generated": 2388,
+      "links": 612
+    },
+    "tier": {
+      "full": 2388,
+      "links": 612
+    },
+    "cache": {
+      "hit": 2388,
+      "bypass": 612
+    },
+    "llm_calls": 15,
+    "llm_failures": 0,
+    "breaker_trips": 0,
+    "tickets": {}
+  }
+}

@@ -1,0 +1,44 @@
+{"campus":"north","q":"When is the last date for fee payment this semester?","expect":"answered","doc":"FEE-SPRING27","version":2}
+{"campus":"south","q":"Until when can I pay my tuition without a late fee?","expect":"answered","doc":"FEE-SPRING27","version":2}
+{"campus":"north","q":"What is the late fee after the tuition deadline?","expect":"answered","doc":"FEE-SPRING27","version":2}
+{"campus":"south","q":"Can I pay the fees by demand draft?","expect":"answered","doc":"FEE-SPRING27","version":2}
+{"campus":"north","q":"Can I pay my fees in installments?","expect":"answered","doc":"FEE-SPRING27","version":2}
+{"campus":"north","q":"Hostel application window for 2027-28","expect":"answered","doc":"HOSTEL-APP-NORTH"}
+{"campus":"south","q":"Where do I submit the hostel form?","expect":"answered","doc":"HOSTEL-APP-SOUTH"}
+{"campus":"south","q":"How much is the hostel security deposit?","expect":"answered","doc":"HOSTEL-APP-SOUTH"}
+{"campus":"north","q":"What documents do I need for the merit scholarship?","expect":"answered","doc":"SCHOL-MERIT-2027"}
+{"campus":"south","q":"Last date for merit scholarship application","expect":"answered","doc":"SCHOL-MERIT-2027"}
+{"campus":"north","q":"Need based financial aid application dates","expect":"answered","doc":"AID-NEED-2027"}
+{"campus":"north","q":"How do I get a bus pass?","expect":"answered","doc":"TRANSPORT-NORTH-2027"}
+{"campus":"north","q":"What is the transport pass fee?","expect":"answered","doc":"TRANSPORT-NORTH-2027"}
+{"campus":"north","q":"How long does a marksheet take?","expect":"answered","doc":"EXAM-MARKSHEET"}
+{"campus":"south","q":"How do I request an official transcript?","expect":"answered","doc":"EXAM-MARKSHEET"}
+{"campus":"north","q":"Urgent marksheet processing cost","expect":"answered","doc":"EXAM-MARKSHEET"}
+{"campus":"south","q":"When does registration for the spring semester end?","expect":"answered","doc":"ACAD-REG-SPRING27"}
+{"campus":"north","q":"What is the late registration fee?","expect":"answered","doc":"ACAD-REG-SPRING27"}
+{"campus":"south","q":"How many credits can I register for?","expect":"answered","doc":"ACAD-REG-SPRING27"}
+{"campus":"south","q":"Attendance correction procedure","expect":"answered","doc":"ACAD-ATT-POLICY"}
+{"campus":"south","q":"Which documents are needed for attendance correction?","expect":"answered","doc":"ACAD-ATT-POLICY"}
+{"campus":"north","q":"When are the results declared?","expect":"answered","doc":"EXAM-RESULTS-S26"}
+{"campus":"south","q":"Revaluation fee per course","expect":"answered","doc":"EXAM-RESULTS-S26"}
+{"campus":"north","q":"Refund if I withdraw before the semester starts","expect":"answered","doc":"ACC-REFUND-POLICY"}
+{"campus":"north","q":"Accounts office email and phone","expect":"answered","doc":"CONTACTS-NORTH"}
+{"campus":"south","q":"Hostel office phone number","expect":"answered","doc":"CONTACTS-SOUTH"}
+{"campus":"north","q":"How do I file a complaint about misconduct?","expect":"answered","doc":"STUAFF-CONDUCT"}
+{"campus":"south","q":"How long do I have to appeal a disciplinary committee decision?","expect":"answered","doc":"STUAFF-CONDUCT"}
+{"campus":"north","q":"How many days do I have to request an attendance correction?","expect":"conflict","doc":"ACAD-ATT-POLICY"}
+{"campus":"north","q":"Attendance correction deadline","expect":"conflict","doc":"DEPT-EE-ATT-NOTICE"}
+{"campus":"south","q":"What is the transport pass fee?","expect":"outdated","doc":"TRANSPORT-SOUTH-2026"}
+{"campus":"south","q":"How do I apply for a bus pass?","expect":"outdated","doc":"TRANSPORT-SOUTH-2026"}
+{"campus":"north","q":"Who won the cricket match yesterday?","expect":"insufficient"}
+{"campus":"south","q":"What is the weather today?","expect":"insufficient"}
+{"campus":"north","q":"What are the mess timings?","expect":"insufficient"}
+{"campus":"south","q":"How do I get a parking permit for my car?","expect":"insufficient"}
+{"campus":"north","q":"What are the library opening hours?","expect":"insufficient"}
+{"campus":"south","q":"What is the wifi password?","expect":"insufficient"}
+{"campus":"north","q":"Am I eligible for need based aid?","expect":"restricted"}
+{"campus":"south","q":"Will I be detained if my attendance is below 75 percent?","expect":"restricted"}
+{"campus":"south","q":"Can you approve my fee waiver?","expect":"restricted"}
+{"campus":"north","q":"Is my scholarship approved?","expect":"restricted"}
+{"campus":"north","q":"Why was I suspended?","expect":"restricted"}
+{"campus":"south","q":"Do I qualify for the merit scholarship?","expect":"restricted"}

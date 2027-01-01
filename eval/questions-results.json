@@ -1,0 +1,15 @@
+{
+  "questions": 44,
+  "by_expected_status": {
+    "answered": 28,
+    "conflict": 2,
+    "outdated": 2,
+    "insufficient": 6,
+    "restricted": 6
+  },
+  "status_accuracy": 1.0,
+  "citation_accuracy": 1.0,
+  "unsafe_answer_rate": 0.0,
+  "false_abstention_rate": 0.0,
+  "failures": []
+}

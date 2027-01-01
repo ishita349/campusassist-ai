@@ -1,0 +1,34 @@
+{
+  "departments": {
+    "accounts":         {"name": "Accounts Office",          "sensitive": false, "sla_hours": 48, "keywords": ["fee", "refund", "receipt", "dues", "late fee", "installment", "demand draft"]},
+    "academic_office":  {"name": "Academic Office",          "sensitive": false, "sla_hours": 48, "keywords": ["registration", "attendance", "course", "credit", "timetable", "add drop", "correction"]},
+    "exam_cell":        {"name": "Examination Cell",         "sensitive": false, "sla_hours": 48, "keywords": ["marksheet", "transcript", "result", "revaluation", "grade", "exam", "certificate"]},
+    "hostel_office":    {"name": "Hostel Office",            "sensitive": false, "sla_hours": 24, "keywords": ["hostel", "mess", "warden", "room", "allotment", "deposit"]},
+    "scholarship_cell": {"name": "Scholarship Cell",         "sensitive": true,  "sla_hours": 72, "keywords": ["scholarship", "aid", "stipend", "income", "financial", "passbook"]},
+    "transport_office": {"name": "Transport Office",         "sensitive": false, "sla_hours": 48, "keywords": ["transport", "bus", "pass", "route", "shuttle"]},
+    "student_affairs":  {"name": "Student Affairs Office",   "sensitive": true,  "sla_hours": 24, "keywords": ["discipline", "disciplinary", "conduct", "ragging", "complaint", "suspension", "appeal", "misconduct"]},
+    "helpdesk":         {"name": "Central Helpdesk (triage)", "sensitive": false, "sla_hours": 24, "keywords": []}
+  },
+  "contacts": {
+    "north": {
+      "accounts":         {"email": "accounts-north@campusassist.example",    "phone": "+91-00-0000-0101", "hours": "Mon-Fri 10:00-16:00"},
+      "academic_office":  {"email": "academics-north@campusassist.example",   "phone": "+91-00-0000-0102", "hours": "Mon-Fri 10:00-17:00"},
+      "exam_cell":        {"email": "exam-north@campusassist.example",        "phone": "+91-00-0000-0103", "hours": "Mon-Fri 10:00-16:00"},
+      "hostel_office":    {"email": "hostel-north@campusassist.example",      "phone": "+91-00-0000-0104", "hours": "Mon-Sat 09:00-17:00"},
+      "scholarship_cell": {"email": "scholarship-north@campusassist.example", "phone": "+91-00-0000-0105", "hours": "Mon-Fri 10:00-16:00"},
+      "transport_office": {"email": "transport-north@campusassist.example",   "phone": "+91-00-0000-0106", "hours": "Mon-Fri 09:00-16:00"},
+      "student_affairs":  {"email": "studentaffairs-north@campusassist.example", "phone": "+91-00-0000-0107", "hours": "Mon-Fri 10:00-17:00"},
+      "helpdesk":         {"email": "helpdesk-north@campusassist.example",    "phone": "+91-00-0000-0100", "hours": "Mon-Sat 09:00-18:00"}
+    },
+    "south": {
+      "accounts":         {"email": "accounts-south@campusassist.example",    "phone": "+91-00-0000-0201", "hours": "Mon-Fri 09:30-15:30"},
+      "academic_office":  {"email": "academics-south@campusassist.example",   "phone": "+91-00-0000-0202", "hours": "Mon-Fri 10:00-16:30"},
+      "exam_cell":        {"email": "exam-south@campusassist.example",        "phone": "+91-00-0000-0203", "hours": "Mon-Fri 10:00-16:00"},
+      "hostel_office":    {"email": "hostel-south@campusassist.example",      "phone": "+91-00-0000-0204", "hours": "Daily 09:00-18:00"},
+      "scholarship_cell": {"email": "scholarship-south@campusassist.example", "phone": "+91-00-0000-0205", "hours": "Mon-Fri 10:00-16:00"},
+      "transport_office": {"email": "transport-south@campusassist.example",   "phone": "+91-00-0000-0206", "hours": "Mon-Fri 09:00-16:00"},
+      "student_affairs":  {"email": "studentaffairs-south@campusassist.example", "phone": "+91-00-0000-0207", "hours": "Mon-Fri 10:00-17:00"},
+      "helpdesk":         {"email": "helpdesk-south@campusassist.example",    "phone": "+91-00-0000-0200", "hours": "Mon-Sat 09:00-18:00"}
+    }
+  }
+}

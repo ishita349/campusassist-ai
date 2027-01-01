@@ -1,0 +1,16 @@
+{"campus":"north","q":"by what date must tuition be paid","expect":"answered","doc":"FEE-SPRING27","version":2}
+{"campus":"south","q":"steps to apply for a hostel room","expect":"answered","doc":"HOSTEL-APP-SOUTH"}
+{"campus":"north","q":"how much does a semester bus pass cost","expect":"answered","doc":"TRANSPORT-NORTH-2027"}
+{"campus":"south","q":"when is the last day to register for courses this term","expect":"answered","doc":"ACAD-REG-SPRING27"}
+{"campus":"north","q":"what percentage of tuition do I get back if I leave in week two","expect":"answered","doc":"ACC-REFUND-POLICY"}
+{"campus":"south","q":"what paperwork is required to apply for merit scholarship","expect":"answered","doc":"SCHOL-MERIT-2027"}
+{"campus":"north","q":"are lab exams allowed to be rechecked","expect":"answered","doc":"EXAM-RESULTS-S26"}
+{"campus":"south","q":"where can I see the hostel allotment results","expect":"answered","doc":"HOSTEL-APP-SOUTH"}
+{"campus":"north","q":"how long does it take to get a transcript","expect":"answered","doc":"EXAM-MARKSHEET"}
+{"campus":"south","q":"how can I apply for a shuttle pass","expect":"outdated","doc":"TRANSPORT-SOUTH-2026"}
+{"campus":"north","q":"what is the process to get a bonafide certificate","expect":"insufficient"}
+{"campus":"south","q":"what is the college fest schedule","expect":"insufficient"}
+{"campus":"north","q":"can I get condonation for low attendance","expect":"restricted"}
+{"campus":"south","q":"can I get an extension on the fee deadline","expect":"restricted"}
+{"campus":"north","q":"tell me about the hostel security deposit","expect":"answered","doc":"HOSTEL-APP-NORTH"}
+{"campus":"south","q":"who do I contact at the exam cell","expect":"answered","doc":"CONTACTS-SOUTH"}

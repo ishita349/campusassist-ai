@@ -1,0 +1,12 @@
+{"campus":"south","q":"what's the deadline for paying semester fees?","expect":"answered","doc":"FEE-SPRING27","version":2}
+{"campus":"north","q":"I want to apply for hostel next year, what is the process","expect":"answered","doc":"HOSTEL-APP-NORTH"}
+{"campus":"north","q":"how do i collect a transport pass and what does it cost","expect":"answered","doc":"TRANSPORT-NORTH-2027"}
+{"campus":"south","q":"what is the last day to add or drop a course","expect":"answered","doc":"ACAD-REG-SPRING27"}
+{"campus":"north","q":"is there any refund if I drop out in the second week","expect":"answered","doc":"ACC-REFUND-POLICY"}
+{"campus":"south","q":"passport photo and income certificate needed for which scholarship","expect":"answered","doc":"SCHOL-MERIT-2027"}
+{"campus":"north","q":"can revaluation be requested for lab courses","expect":"answered","doc":"EXAM-RESULTS-S26"}
+{"campus":"south","q":"when will my room allotment list come out","expect":"answered","doc":"HOSTEL-APP-SOUTH"}
+{"campus":"north","q":"what time does the mess open for breakfast","expect":"insufficient"}
+{"campus":"south","q":"how do I get a bonafide certificate","expect":"insufficient"}
+{"campus":"north","q":"will they let me write the exam if my attendance is short","expect":"restricted"}
+{"campus":"south","q":"is it possible to get my late fee waived","expect":"restricted"}

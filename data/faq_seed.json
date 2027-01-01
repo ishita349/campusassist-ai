@@ -1,0 +1,20 @@
+{
+  "_note": "Top recurring questions (from historic helpdesk logs in production). Pre-warmed into the cache at startup and after every corpus reload, so the first minute of a fee/registration/result spike is already served from cache.",
+  "questions": [
+    {"campus": "north", "q": "What is the last date to pay the Spring 2027 fees?"},
+    {"campus": "south", "q": "What is the last date to pay the Spring 2027 fees?"},
+    {"campus": "north", "q": "How do I apply for a hostel?"},
+    {"campus": "south", "q": "How do I apply for a hostel?"},
+    {"campus": "north", "q": "Which documents are required for the merit scholarship?"},
+    {"campus": "south", "q": "Which documents are required for the merit scholarship?"},
+    {"campus": "north", "q": "How do I get a marksheet?"},
+    {"campus": "south", "q": "How do I get a marksheet?"},
+    {"campus": "north", "q": "When does course registration close?"},
+    {"campus": "south", "q": "When does course registration close?"},
+    {"campus": "north", "q": "How do I get a transport pass?"},
+    {"campus": "north", "q": "When are results declared and how do I apply for revaluation?"},
+    {"campus": "south", "q": "When are results declared and how do I apply for revaluation?"},
+    {"campus": "north", "q": "What is the refund policy if I withdraw?"},
+    {"campus": "south", "q": "What is the refund policy if I withdraw?"}
+  ]
+}
