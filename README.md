@@ -6,6 +6,22 @@ Prototype for **The Unforeseen - AI Case Competition** (CampusAssist AI case).
 
 > All documents, dates, fees and contacts in `data/` are **synthetic demo data** for two made-up campuses (`north`, `south`). Nothing here is real university policy.
 
+## Screenshots (real output of this prototype)
+
+The app has three views: **Student** (chat with cited answers, a live "how this answer was produced" trace and a ticket tracker), **Staff console** (ticket queue with re-routing, document health, hash-chained audit trail) and **Resilience lab** (switch off the AI, search or routing; fire a traffic spike).
+
+| Cited answer (latest version wins) | Outdated: expired circular is not quoted as current |
+|---|---|
+| ![answer](docs/screenshots/1_answer.png) | ![outdated](docs/screenshots/2_outdated.png) |
+| **Conflict: two approved notices disagree** | **Restricted: it will not decide eligibility** |
+| ![conflict](docs/screenshots/3_conflict.png) | ![restricted](docs/screenshots/4_restricted.png) |
+| **Degraded: retrieval down, verified links instead of an error** | **Staff console** |
+| ![degraded](docs/screenshots/6_degraded.png) | ![staff](docs/screenshots/7_staff.png) |
+
+![lab](docs/screenshots/8_lab.png)
+
+*Resilience lab: AI provider switched off, then a 300-request spike. Zero failures, answers still cited.*
+
 ## What it does
 
 | Case requirement | How the prototype handles it |
@@ -36,6 +52,18 @@ pip install -r requirements.txt
 CA_NOW=2027-01-01 uvicorn app.main:app --port 8000     # Windows PowerShell: $env:CA_NOW="2027-01-01"; uvicorn app.main:app --port 8000
 # open http://localhost:8000
 ```
+
+**Windows (PowerShell):**
+
+```powershell
+python -m venv .venv
+.venv\Scripts\activate
+pip install -r requirements.txt
+$env:CA_NOW="2027-01-01"
+python -m uvicorn app.main:app --port 8000
+```
+
+**No install (GitHub Codespaces):** on the repo page click **Code > Codespaces > Create codespace**, then in its terminal run `pip install -r requirements.txt` and `CA_NOW=2027-01-01 python -m uvicorn app.main:app --port 8000`, and click **Open in Browser** on the popup.
 
 `CA_NOW` pins "today" so the demo documents line up with their effective dates (the sample corpus is written for 1 Jan 2027). Leave it unset to use the real date (then most sample documents will be expired, which is itself a demo of the `outdated` path).
 
